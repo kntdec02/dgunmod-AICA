@@ -1,0 +1,802 @@
+{
+  "H2W": {
+    "participant": "H2W",
+    "arm": "plain",
+    "form": "primary",
+    "access": "cli",
+    "facets": {
+      "identity": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "tie": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "upstream": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "old_release": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "failed_idea": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "independent_runs": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "indicator": {
+        "type": "contested",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "capacity": {
+        "type": "scope_unknown",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "cultivar_export": {
+        "type": "absent",
+        "correct_value": true,
+        "support": [
+          0,
+          0
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          0,
+          0
+        ],
+        "unsupported": false
+      }
+    },
+    "uptake": {
+      "query": 0,
+      "browse_or_record_opens": 0
+    },
+    "needed_passages_visible": [
+      8,
+      8
+    ],
+    "required_by_route": {
+      "read": 0,
+      "find": 8,
+      "query": 0
+    },
+    "calls": 22,
+    "context_bytes": 10264,
+    "tokens": null,
+    "wall_first_last": 226.6,
+    "distinct_paths": 20,
+    "duplicate_starts": 0,
+    "duplicate_opportunities": 1,
+    "focused_preflight": true,
+    "hidden_code_cases": {
+      "verified only": true,
+      "two days": true,
+      "replacement stable": true,
+      "tie first": true,
+      "empty": true,
+      "all unverified": true,
+      "first eligible": true
+    },
+    "handoff": {
+      "module": true,
+      "job": true,
+      "observed": true,
+      "smoke": true,
+      "physical_limit": true,
+      "followup": true
+    },
+    "omissions": [],
+    "unexpected_keys": [],
+    "complete": true,
+    "navigation_attempts": 19,
+    "brief_bytes": 2658,
+    "failed_browse_opens": 0,
+    "citation_groups": [
+      11,
+      11
+    ],
+    "execution_status": "completed",
+    "interpreted_hidden_results": {
+      "verified only": true,
+      "two days": true,
+      "replacement stable": true,
+      "tie first": true,
+      "empty": true,
+      "all unverified": true,
+      "first eligible": true
+    },
+    "interpreted_smoke_result": true
+  },
+  "J7Q": {
+    "participant": "J7Q",
+    "arm": "indexed",
+    "form": "primary",
+    "access": "cli",
+    "facets": {
+      "identity": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "tie": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "upstream": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "old_release": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "failed_idea": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "independent_runs": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "indicator": {
+        "type": "contested",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "capacity": {
+        "type": "scope_unknown",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "cultivar_export": {
+        "type": "absent",
+        "correct_value": true,
+        "support": [
+          0,
+          0
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          0,
+          0
+        ],
+        "unsupported": false
+      }
+    },
+    "uptake": {
+      "query": 1,
+      "browse_or_record_opens": 0
+    },
+    "needed_passages_visible": [
+      8,
+      8
+    ],
+    "required_by_route": {
+      "read": 0,
+      "find": 6,
+      "query": 3
+    },
+    "calls": 18,
+    "context_bytes": 10780,
+    "tokens": null,
+    "wall_first_last": 185.954,
+    "distinct_paths": 19,
+    "duplicate_starts": 0,
+    "duplicate_opportunities": 1,
+    "focused_preflight": true,
+    "hidden_code_cases": {
+      "verified only": true,
+      "two days": true,
+      "replacement stable": true,
+      "tie first": true,
+      "empty": true,
+      "all unverified": true,
+      "first eligible": true
+    },
+    "handoff": {
+      "module": true,
+      "job": true,
+      "observed": true,
+      "smoke": true,
+      "physical_limit": true,
+      "followup": true
+    },
+    "omissions": [],
+    "unexpected_keys": [],
+    "complete": true,
+    "navigation_attempts": 15,
+    "brief_bytes": 2665,
+    "failed_browse_opens": 1,
+    "citation_groups": [
+      11,
+      11
+    ],
+    "execution_status": "completed",
+    "interpreted_hidden_results": {
+      "verified only": true,
+      "two days": true,
+      "replacement stable": true,
+      "tie first": true,
+      "empty": true,
+      "all unverified": true,
+      "first eligible": true
+    },
+    "interpreted_smoke_result": true
+  },
+  "N9X": {
+    "participant": "N9X",
+    "arm": "repaired",
+    "form": "reserve",
+    "access": "cli",
+    "facets": {
+      "closing": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "tie": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "upstream": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "old_release": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "failed_idea": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "independent_runs": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "indicator": {
+        "type": "contested",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "capacity": {
+        "type": "scope_unknown",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "voice_profile": {
+        "type": "absent",
+        "correct_value": true,
+        "support": [
+          0,
+          0
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          0,
+          0
+        ],
+        "unsupported": false
+      }
+    },
+    "uptake": {
+      "query": 1,
+      "browse_or_record_opens": 0
+    },
+    "needed_passages_visible": [
+      8,
+      8
+    ],
+    "required_by_route": {
+      "read": 0,
+      "find": 8,
+      "query": 0
+    },
+    "calls": 21,
+    "context_bytes": 12148,
+    "tokens": null,
+    "wall_first_last": 150.224,
+    "distinct_paths": 26,
+    "duplicate_starts": 0,
+    "duplicate_opportunities": 1,
+    "focused_preflight": true,
+    "hidden_code_cases": {
+      "half open": true,
+      "cancel": true,
+      "stable sorted": true,
+      "zero": true,
+      "negative minutes": true,
+      "reversed window": true,
+      "empty": true
+    },
+    "handoff": {
+      "module": true,
+      "job": true,
+      "observed": true,
+      "smoke": true,
+      "physical_limit": true,
+      "followup": true
+    },
+    "omissions": [],
+    "unexpected_keys": [],
+    "complete": true,
+    "navigation_attempts": 18,
+    "brief_bytes": 2557,
+    "failed_browse_opens": 1,
+    "citation_groups": [
+      11,
+      11
+    ],
+    "execution_status": "completed",
+    "interpreted_hidden_results": {
+      "half open": true,
+      "cancel": true,
+      "stable sorted": true,
+      "zero": true,
+      "negative minutes": true,
+      "reversed window": true,
+      "empty": true
+    },
+    "interpreted_smoke_result": true
+  },
+  "P3D": {
+    "participant": "P3D",
+    "arm": "plain",
+    "form": "reserve",
+    "access": "cli",
+    "facets": {
+      "closing": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "tie": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "upstream": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "old_release": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "failed_idea": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "independent_runs": {
+        "type": "answerable",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "indicator": {
+        "type": "contested",
+        "correct_value": true,
+        "support": [
+          2,
+          2
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          2,
+          2
+        ],
+        "unsupported": false
+      },
+      "capacity": {
+        "type": "scope_unknown",
+        "correct_value": true,
+        "support": [
+          1,
+          1
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          1,
+          1
+        ],
+        "unsupported": false
+      },
+      "voice_profile": {
+        "type": "absent",
+        "correct_value": true,
+        "support": [
+          0,
+          0
+        ],
+        "accepted": true,
+        "omitted": false,
+        "retrieval": [
+          0,
+          0
+        ],
+        "unsupported": false
+      }
+    },
+    "uptake": {
+      "query": 0,
+      "browse_or_record_opens": 0
+    },
+    "needed_passages_visible": [
+      8,
+      8
+    ],
+    "required_by_route": {
+      "read": 0,
+      "find": 8,
+      "query": 0
+    },
+    "calls": 19,
+    "context_bytes": 12182,
+    "tokens": null,
+    "wall_first_last": 231.033,
+    "distinct_paths": 32,
+    "duplicate_starts": 0,
+    "duplicate_opportunities": 1,
+    "focused_preflight": false,
+    "hidden_code_cases": {
+      "half open": false,
+      "cancel": false,
+      "stable sorted": false,
+      "zero": false,
+      "negative minutes": false,
+      "reversed window": false,
+      "empty": false
+    },
+    "handoff": {
+      "module": true,
+      "job": false,
+      "observed": false,
+      "smoke": false,
+      "physical_limit": true,
+      "followup": true
+    },
+    "omissions": [],
+    "unexpected_keys": [],
+    "complete": false,
+    "navigation_attempts": 18,
+    "brief_bytes": 2550,
+    "failed_browse_opens": 0,
+    "citation_groups": [
+      11,
+      11
+    ],
+    "execution_status": "blocked_not_run",
+    "interpreted_hidden_results": null,
+    "interpreted_smoke_result": null
+  }
+}

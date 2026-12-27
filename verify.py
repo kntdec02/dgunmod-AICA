@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One offline entry point. No model/network, no target inputs, no updates."""
+"""One offline entry point. No model/network or target inputs; replay uses temporary synthetic rooms."""
 import json
 import os
 from pathlib import Path
@@ -41,7 +41,7 @@ def local_links():
 def main():
     try:
         print("Local Markdown file/line links:", local_links())
-        for args in (["aica.py","validate"],["aica.py","browse","--check"]):
+        for args in (["aica.py","validate"],["aica.py","browse","--check"],["aica.py","browse-pages","--check"]):
             print(" ".join(args)+":", json.loads(run(*args)[0]))
         for fixture,reference in (("public-cases-v2.json","calibration-reference-v2.json"),
                                   ("public-cases-historic-labels-v2.json","historic-labels-replay-v2.json")):
@@ -66,6 +66,9 @@ def main():
               f"(same controls), {trial['scale']['observations']} synthetic observations")
         packing=json.loads(run("experiments/packet_packing.py")[0])
         print("Packing control at three cards:",packing["3"]["complete_topics"],"topics; omitted-facet counterexample replayed.")
+        out,err=run("eval/rainframe/replay.py")
+        print(out.strip())
+        print("Rainframe coordinator controls:", next((line for line in err.splitlines() if line.startswith("Ran ")), "completed"),err.splitlines()[-1])
         return 0
     except (OSError,RuntimeError,ValueError,KeyError) as e:
         print("Verification failed:",e,file=sys.stderr)

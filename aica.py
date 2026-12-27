@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AICA phase-0 laboratory. Local inputs only, no model and no writes."""
+"""AICA laboratory. Local inputs only; explicit browse materialization writes generated pages."""
 import argparse
 import hashlib
 import json
@@ -8,6 +8,8 @@ import re
 import sys
 
 from experiments.retrieval.retrieve import Index
+from navigation import make_pages
+from scope_query import bindings, declared, scoped
 
 HERE = Path(__file__).resolve().parent
 ID = re.compile(r"[A-Z][A-Z0-9-]{1,47}\Z")
@@ -97,6 +99,7 @@ class Corpus:
             rels = row.get("relations")
             insist(isinstance(rels, dict) and set(rels) <= REL and all(strings(v) for v in rels.values()),
                    "invalid relations " + i)
+            declared(row.get("scope_tags", {}))
             self.rows[i] = row
         self.refs = {}
         self.passages = {}
@@ -300,11 +303,19 @@ def main(argv=None):
     subs.add_parser("validate")
     b = subs.add_parser("browse")
     b.add_argument("--check",action="store_true",help="fail on a stale BROWSE.md")
+    n = subs.add_parser("browse-pages",help="bounded static topic directory")
+    n.add_argument("--bytes",type=int,default=2200)
+    n.add_argument("--directory",default="BROWSE_PAGES")
+    modes=n.add_mutually_exclusive_group()
+    modes.add_argument("--write",action="store_true",help="materialize into a new empty directory")
+    modes.add_argument("--check",action="store_true",help="check every previously materialized page")
     q = subs.add_parser("query")
     q.add_argument("query")
     q.add_argument("--method",choices=METHODS,default="closure")
     q.add_argument("--top",type=int,default=3)
     q.add_argument("--bytes",type=int,default=3600)
+    q.add_argument("--scope",action="append",default=[],metavar="DIMENSION=VALUE")
+    q.add_argument("--scope-review",choices=("match","unknown","out_of_scope"),default="match")
     b = subs.add_parser("bench")
     b.add_argument("--cases",type=Path,default=HERE/"eval"/"public-cases-v2.json")
     b.add_argument("--top",type=int,default=3)
@@ -321,8 +332,31 @@ def main(argv=None):
             else:
                 print(ds.browse(),end="")
                 return 0
+        elif a.action=="browse-pages":
+            pages=make_pages(ds,a.bytes)
+            insist(re.fullmatch(r"[A-Za-z0-9_-]+",a.directory),"page directory must be a direct child name")
+            target=ds.root/a.directory
+            insist(not target.is_symlink(),"page directory may not be a symlink")
+            if a.write:
+                insist(not target.exists() or target.is_dir() and not any(target.iterdir()),"page destination must be a new empty directory")
+                target.mkdir(exist_ok=True)
+                for name,page in pages.items():
+                    with (target/name).open("x",encoding="utf-8",newline="\n") as handle:handle.write(page)
+                result={"pages":len(pages),"root":a.directory+"/INDEX.md","max_bytes":max(len(t.encode()) for t in pages.values())}
+            elif a.check:
+                insist(target.is_dir() and set(p.name for p in target.iterdir())==set(pages),"missing, extra or stale generated page paths")
+                insist(all((target/n).is_file() and not (target/n).is_symlink() and (target/n).read_bytes()==t.encode() for n,t in pages.items()),"generated page drift")
+                result={"browse_pages_match":True,"pages":len(pages),"max_bytes":max(len(t.encode()) for t in pages.values())}
+            else:
+                print(pages["INDEX.md"],end="")
+                return 0
         elif a.action=="query":
-            result=ds.search(a.query,a.method,a.top,a.bytes)
+            if a.scope:
+                insist(a.method=="closure","explicit scope currently uses the field-aware closure candidate")
+                result=scoped(ds,a.query,bindings(a.scope),a.top,a.bytes,a.scope_review)
+            else:
+                insist(a.scope_review=="match","scope-review requires explicit --scope")
+                result=ds.search(a.query,a.method,a.top,a.bytes)
         else:
             result=bench(ds,load_json(a.cases),a.top,a.bytes)
         print(json.dumps(result,indent=2,ensure_ascii=False))

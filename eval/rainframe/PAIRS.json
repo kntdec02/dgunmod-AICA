@@ -1,0 +1,42 @@
+{
+  "lock_sha256": "83f67c32504a50bce847558bdaf896a285f56dbe32c3c286fe4a6f8e2769bd23",
+  "exposure": "Each participant receives only its own materialized room and same starting instruction. All four rooms checked empty of outputs before dispatch.",
+  "budget": {
+    "calls": 30,
+    "returned_utf8_bytes_including_brief": 14500,
+    "access": "cli"
+  },
+  "pairs": [
+    {
+      "form": "primary",
+      "readers": [
+        {
+          "id": "H2W",
+          "arm": "plain",
+          "engine": null
+        },
+        {
+          "id": "J7Q",
+          "arm": "indexed",
+          "engine": "1f7eb6d3f8aa5fb65fd08e2495be76d91b78c8d5"
+        }
+      ]
+    },
+    {
+      "form": "reserve",
+      "readers": [
+        {
+          "id": "P3D",
+          "arm": "plain",
+          "engine": null
+        },
+        {
+          "id": "N9X",
+          "arm": "repaired",
+          "engine": "9e1b12d228722e9ec04180791f6bd3ecd538a5f2"
+        }
+      ]
+    }
+  ],
+  "caution": "Evaluate within matched form. Different form and engine are confounded between pairs; no direct estimate of repair effect. Unassigned static access block and cross-family block remain open."
+}
