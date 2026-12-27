@@ -43,10 +43,12 @@ def main():
         print("Local Markdown file/line links:", local_links())
         for args in (["aica.py","validate"],["aica.py","browse","--check"]):
             print(" ".join(args)+":", json.loads(run(*args)[0]))
-        measured=json.loads(run("aica.py","bench")[0])
-        if measured!=json.loads((ROOT/"eval"/"calibration-reference.json").read_text()):
-            raise RuntimeError("Calibration report differs; inspect before replacing the reference.")
-        print("Public calibration report reproduces.")
+        for fixture,reference in (("public-cases-v2.json","calibration-reference-v2.json"),
+                                  ("public-cases-historic-labels-v2.json","historic-labels-replay-v2.json")):
+            measured=json.loads(run("aica.py","bench","--cases",str(ROOT/"eval"/fixture))[0])
+            if measured!=json.loads((ROOT/"eval"/reference).read_text()):
+                raise RuntimeError("Calibration report differs; inspect before replacing the reference.")
+        print("Two pinned qrels reports reproduce (new labels and historic-label comparison).")
         for path in ("tests","experiments/retrieval"):
             out,err=run("-m","unittest","discover","-s",path,"-v")
             print(path+":",next((line for line in err.splitlines() if line.startswith("Ran ")), "completed"),

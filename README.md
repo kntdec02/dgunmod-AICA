@@ -17,6 +17,8 @@ An independent, model-agnostic research and engineering laboratory. The question
 | Storage prototype, alternate backends, measured tradeoffs | [Storage study](docs/STORAGE_COMPARISON.md) |
 | Workflow admission, interruption and concurrency | [Governance study](experiments/governance/README.md) |
 | Actual initial results and scope of validation | [Initial results](docs/INITIAL_RESULTS.md) |
+| Reviewed retrieval and validation corrections | [Boundary review](docs/RETRIEVAL_BOUNDARIES.md) |
+| First matched reader experiment (aggregate only) | [Reader trial 001](docs/READER_TRIAL_001.md) |
 | Retrieval research and a packing failure | [Retrieval study](docs/RETRIEVAL_RESEARCH.md) |
 | Runnable retrieval comparison | [Local retrieval prototype](experiments/retrieval/README.md) |
 

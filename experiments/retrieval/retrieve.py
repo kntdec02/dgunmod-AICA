@@ -24,8 +24,11 @@ def validate(rows):
         for k in ("terms","links"):
             if not isinstance(r.get(k,[]),list) or not all(isinstance(x,str) for x in r.get(k,[])):
                 raise ValueError("expected list of strings: "+k)
-        if not isinstance(r.get("scope",""),str):raise ValueError("scope must be text")
-    missing={target for r in rows for target in r.get("links",[]) if target not in ids}
+        for k in ("scope","passage","family","limit"):
+            if not isinstance(r.get(k,""),str):raise ValueError(k+" must be text")
+        if not isinstance(r.get("required_links",[]),list) or not all(isinstance(x,str) for x in r.get("required_links",[])):
+            raise ValueError("required_links must be a list of IDs")
+    missing={target for r in rows for target in r.get("links",[])+r.get("required_links",[]) if target not in ids}
     if missing:raise ValueError("unknown link targets: "+", ".join(sorted(missing)))
     if not rows:raise ValueError("empty corpus")
 def fusion(streams,offset=60):
@@ -35,14 +38,16 @@ def fusion(streams,offset=60):
             if score>0:sums[key]+=1.0/(offset+pos)
     return sorted(sums.items(),key=lambda z:(-z[1],z[0]))
 class Index:
-    def __init__(self,records,latent=False):
+    def __init__(self,records,latent=False,distinct="source"):
+        if distinct not in ("source","span"):raise ValueError("invalid diversity key")
+        self.distinct=distinct
         validate(records)
         self.r={r["id"]:r for r in sorted(records,key=lambda row:row["id"])}
         self.ids=list(self.r);self.indices={};self.latent=latent
         plain=[];fields=[]
         for r in self.r.values():
             plain.append(r["title"]+" "+r["text"])
-            fields.append((r["title"]+" "+r["source"]+" ")*3+" ".join(r.get("terms",[]))+" "+r["text"])
+            fields.append((r["title"]+" "+r["source"]+" ")*3+" ".join(r.get("terms",[]))+" "+r["text"]+" "+" ".join(r.get(k,"") for k in ("family","scope","limit","passage")))
         for name,seq in (("bm25",plain),("fields",fields)):
             idx=collections.defaultdict(list);lengths={}
             for rid,txt in zip(self.ids,seq):
@@ -74,7 +79,8 @@ class Index:
     def panel(self,ranked,k):
         seen=set();out=[]
         for rid,score in ranked:
-            path=self.r[rid]["source"]
+            r=self.r[rid]
+            path=r["source"] if self.distinct=="source" else (r["source"],r["locator"])
             if score>0 and path not in seen:
                 out.append((rid,score));seen.add(path)
             if len(out)==k:break
@@ -91,7 +97,8 @@ class Index:
         ranks["hybrid"]=fusion(components)
         hops=[];seen=set()
         for rid,_ in self.panel(ranks["hybrid"],k):
-            for target in self.r[rid].get("links",[]):
+            r=self.r[rid]; required=set(r.get("required_links",[]))
+            for target in sorted(required)+sorted(set(r.get("links",[]))-required):
                 if target not in seen:seen.add(target);hops.append((target,1))
         ranks["graph"]=fusion([ranks["hybrid"],hops])
         def pack(ordered):

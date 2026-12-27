@@ -81,6 +81,16 @@ class Report:
     families:tuple=()
     gaps:tuple=()
     proof_ids:tuple=()
+def typed_observation(event, source, row):
+    # bool subclasses int in Python; require exact JSON scalar types.
+    return (isinstance(row,dict) and type(event.get("value")) is bool
+        and all(type(row.get(k)) is bool for k in ("value","complete","control_pass"))
+        and all(type(row.get(k)) is int for k in ("opportunities","valid_from","valid_until"))
+        and row["valid_from"] < row["valid_until"]
+        and isinstance(source.get("activity"),str) and bool(source["activity"].strip())
+        and isinstance(row.get("environment"),str) and bool(row["environment"].strip()))
+
+
 def assess(store, receipts, facet,env, build=1, known=99,strict=True):
     rows=store.rows(facet,env,build,known)
     withdrawn={e["target"] for e in rows if e["kind"]=="withdrawal"}
@@ -94,6 +104,7 @@ def assess(store, receipts, facet,env, build=1, known=99,strict=True):
         if blob(r)!=e["digest"]: gaps.add("source-drift"); continue
         row=r["rows"].get(e["locator"])
         if row is None: gaps.add("missing-row"); continue
+        if not typed_observation(e,r,row): gaps.add("invalid-evidence-type"); continue
         if (e["facet"],env,e["value"])!=(e["locator"],row["environment"],row["value"]):
             gaps.add("mismatched-interpretation"); continue
         if strict and not row["valid_from"]<=build<row["valid_until"]:gaps.add("out-of-evidence-validity"); continue

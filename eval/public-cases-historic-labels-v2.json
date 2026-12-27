@@ -1,0 +1,102 @@
+{
+  "format": "aica-qrels/1",
+  "dataset": "551e082d962c835105c31c9588d84178b094895c43f5821c3af99e467ba9830b",
+  "cases": [
+    {
+      "id": "T01",
+      "query": "EV-05",
+      "need": [
+        "EV-05"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T02",
+      "query": "epoch millisecond import",
+      "need": [
+        "EV-01",
+        "EV-02"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T03",
+      "query": "which two previews disagree about wrapping",
+      "need": [
+        "EV-06",
+        "EV-07"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T04",
+      "query": "EV-04",
+      "need": [
+        "EV-04",
+        "EV-05"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T05",
+      "query": "swapped column order",
+      "need": [
+        "EV-08"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T06",
+      "query": "new evidence",
+      "need": [
+        "EV-10"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T07",
+      "query": "interrupted calibration checkpoint",
+      "need": [
+        "EV-03"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T08",
+      "query": "decimal comma",
+      "need": [
+        "EV-09"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T09",
+      "query": "what happened to acknowledged writes during a power loss",
+      "need": [
+        "EV-05"
+      ],
+      "answerable": true
+    },
+    {
+      "id": "T10",
+      "query": "unicorn piccolo",
+      "need": [],
+      "answerable": false
+    },
+    {
+      "id": "T11",
+      "query": "does magenta ink in the printed preview dry quickly",
+      "need": [],
+      "answerable": false
+    },
+    {
+      "id": "T12",
+      "query": "dark preview theme",
+      "need": [
+        "EV-11"
+      ],
+      "answerable": true
+    }
+  ],
+  "cases_sha256": "8b687f3d8b38aafbd1cdb8acf5a386c1a7d38b19d418662333ed0ea742960f5b"
+}

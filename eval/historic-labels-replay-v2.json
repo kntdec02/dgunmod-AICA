@@ -1,0 +1,161 @@
+{
+  "dataset": "551e082d962c835105c31c9588d84178b094895c43f5821c3af99e467ba9830b",
+  "qrels_format": "aica-qrels/1",
+  "qrels_sha256": "8b687f3d8b38aafbd1cdb8acf5a386c1a7d38b19d418662333ed0ea742960f5b",
+  "label": "retrieved record IDs, not generated-answer accuracy",
+  "top": 3,
+  "byte_budget": 3600,
+  "cases": 12,
+  "methods": {
+    "exact": {
+      "any_needed": [
+        6,
+        10
+      ],
+      "all_needed": [
+        4,
+        10
+      ],
+      "critical_omissions": 7,
+      "complete_unknown_boundary": [
+        0,
+        0
+      ],
+      "missing_unknown_boundary_items": 0,
+      "precision_on_labeled": [
+        6,
+        7
+      ],
+      "empty_on_no_support": [
+        2,
+        2
+      ],
+      "mean_packet_bytes": 283.9
+    },
+    "bm25": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        7,
+        10
+      ],
+      "critical_omissions": 3,
+      "complete_unknown_boundary": [
+        0,
+        0
+      ],
+      "missing_unknown_boundary_items": 0,
+      "precision_on_labeled": [
+        10,
+        16
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 742.4
+    },
+    "fields": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        8,
+        10
+      ],
+      "critical_omissions": 2,
+      "complete_unknown_boundary": [
+        0,
+        0
+      ],
+      "missing_unknown_boundary_items": 0,
+      "precision_on_labeled": [
+        11,
+        20
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 898.7
+    },
+    "hybrid": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        8,
+        10
+      ],
+      "critical_omissions": 2,
+      "complete_unknown_boundary": [
+        0,
+        0
+      ],
+      "missing_unknown_boundary_items": 0,
+      "precision_on_labeled": [
+        11,
+        20
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 901.4
+    },
+    "graph": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        9,
+        10
+      ],
+      "critical_omissions": 1,
+      "complete_unknown_boundary": [
+        0,
+        0
+      ],
+      "missing_unknown_boundary_items": 0,
+      "precision_on_labeled": [
+        12,
+        21
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 942.2
+    },
+    "closure": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        10,
+        10
+      ],
+      "critical_omissions": 0,
+      "complete_unknown_boundary": [
+        0,
+        0
+      ],
+      "missing_unknown_boundary_items": 0,
+      "precision_on_labeled": [
+        13,
+        22
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 983.1
+    }
+  }
+}

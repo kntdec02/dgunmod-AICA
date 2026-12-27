@@ -37,3 +37,9 @@ Use this as the coverage ledger. A **structural** check concerns code operating 
 5. Predeclare failure thresholds before expanding into real targets. Initial structural release gates: zero broken or drifted citations, zero swallowed declared conflicts in a claimed complete packet, deterministic rebuild for unchanged data, no silent clipping of evidence, and no target data in public fixtures. Proposed later high-risk gate: no unsupported claim of permission, universal safety or production verification in negative controls; with small samples, do not infer zero risk. Report each unresolved case and how it can be discriminated.
 
 The public runner's denominators are fixture record IDs; a successful occurrence is not a generated fact or reader action. Critical omission here is the count of *declared* needed IDs not returned. Label-independent annotation and proof of source entailment are separate. More favorable fixture numbers are not grounds for selecting the permanent architecture.
+
+### Bound qrels and unknown boundaries
+
+New record-level calibration requires bound `aica-qrels/1` inputs described in [Interfaces](INTERFACES.md). Explicitly unknown questions with coverage-boundary receipts are separate from answerable questions. Keep independently frozen corpus, case and method revisions. See [the boundary corrections](RETRIEVAL_BOUNDARIES.md).
+
+**Reader trial checkpoint:** See the [first matched synthetic reader observation](READER_TRIAL_001.md). Both arms passed the measured outcomes, neither used the AICA-specific lookup route, and the original trace was lost; there is no end-to-end advantage or reproducible fresh-agent qualification yet. The next independently labeled larger trial must persist frozen fixtures, separate gold and receipts before claiming repeatability.

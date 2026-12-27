@@ -15,6 +15,7 @@ KIND = {"observation", "experiment", "decision", "procedure", "hypothesis", "que
 STATUS = {"supported", "open", "contested", "superseded", "refuted", "planned"}
 REL = {"requires", "conflicts", "supersedes", "related"}
 METHODS = ("exact", "bm25", "fields", "hybrid", "graph", "closure")
+QRELS_FORMAT = "aica-qrels/1"
 CAP = 50000  # explicit research-interchange limit, not a product capacity claim
 
 
@@ -136,8 +137,14 @@ class Corpus:
         self.version = digest(json.dumps(version, sort_keys=True, ensure_ascii=False).encode())
         self.index = Index([dict(id=i, title=r["title"], source=r["evidence"]["path"],
                                  locator=self.locator(i), text=r["statement"], scope=r["scope"],
-                                 terms=r["terms"], links=[t for ts in r["relations"].values() for t in ts])
-                            for i,r in self.rows.items()])
+                                 terms=r["terms"], family=r["evidence"]["family"], limit=r["limit"],
+                                 passage=self.passages[i], required_links=self.required(i),
+                                 links=sorted({t for ts in r["relations"].values() for t in ts}))
+                            for i,r in self.rows.items()], distinct="span")
+        self.exact_routes = {}
+        for i,r in sorted(self.rows.items()):
+            for key in (r["evidence"]["family"],r["evidence"]["path"],self.locator(i)):
+                self.exact_routes.setdefault(key.casefold(),set()).add(i)
 
     def locator(self, i):
         e = self.rows[i]["evidence"]
@@ -172,37 +179,38 @@ class Corpus:
                 "scope":r["scope"], "limitation":r["limit"], "requires_context":self.required(i),
                 "source":self.locator(i), "family":r["evidence"]["family"], "passage":self.passages[i]}
 
-    def search(self, query, method="bm25", top=3, budget=3600):
+    def search(self, query, method="closure", top=3, budget=3600):
         insist(nonblank(query), "query must not be empty")
         insist(type(top) is int and 1 <= top <= 50 and type(budget) is int and 32 <= budget <= 200000,
                "invalid packet bounds")
         insist(method in METHODS, "unknown method")
-        if method == "exact":
-            q = query.strip().casefold()
-            order = [i for i,r in sorted(self.rows.items()) if any(q in s.casefold()
-                     for s in [i,r["title"],r["statement"]])]
+        q = query.strip()
+        # Stable ID or explicit family/source/locator route bypasses fuzzy ranking.
+        direct = [q.upper()] if q.upper() in self.rows else sorted(self.exact_routes.get(q.casefold(),()))
+        if direct:
+            hits = direct
+        elif method == "exact":
+            hits = [i for i,r in sorted(self.rows.items()) if any(q.casefold() in v.casefold() for v in
+                    [i,r["title"],r["statement"],r["topic"],r["scope"],r["limit"],r["evidence"]["family"],
+                     self.locator(i),self.passages[i],*r["terms"]])]
         else:
             selected = "fields" if method == "closure" else method
-            rank = self.index.compare(query, k=top)[selected]
-            hits = [h["id"] for h in rank]
-            direct = query.strip().upper()
-            if direct in self.rows:
-                hits = [direct] + [i for i in hits if i != direct]
-            order = hits
-            if method == "closure":
-                # Breadth-first around each hit, with a visited set and explicit budget.
-                order, seen = [], set()
-                for seed in hits:
-                    frontier = [seed]
-                    pos = 0
-                    while pos < len(frontier) and len(order) < top:
-                        i = frontier[pos]
-                        pos += 1
-                        if i in seen:
-                            continue
-                        seen.add(i)
-                        order.append(i)
-                        frontier.extend(t for t in self.required(i) if t not in seen)
+            hits = [h["id"] for h in self.index.compare(q, k=top)[selected]]
+        order = hits
+        if method == "closure":
+            # Traverse declared guards in canonical order before unrelated leads.
+            order, seen = [], set()
+            groups = [list(direct)] if direct else [[seed] for seed in hits]
+            for frontier in groups:
+                pos = 0
+                while pos < len(frontier) and len(order) < top:
+                    i = frontier[pos]
+                    pos += 1
+                    if i in seen:
+                        continue
+                    seen.add(i)
+                    order.append(i)
+                    frontier.extend(t for t in self.required(i) if t not in seen)
         packets = []
         deferred = []
         used = 0
@@ -218,44 +226,70 @@ class Corpus:
             used += cost
             packets.append(item)
         ids = {p["id"] for p in packets}
+        missing_seeds = sorted(set(direct) - ids)
         missing = sorted({t for i in ids for t in self.required(i)} - ids)
-        return {"dataset":self.version, "method":method, "result":"candidates" if packets else "insufficient",
+        result = "insufficient" if not packets else "partial" if missing_seeds or missing else "candidates"
+        return {"dataset":self.version, "method":method, "result":result,
+                "missing_exact_seeds":missing_seeds,
                 "packet_bytes":used, "byte_budget":budget, "packets":packets,
                 "budget_skipped":deferred, "missing_declared_context":missing,
                 "warning":"Candidate passages, not an answer, permission, or claim of corpus completeness."}
 
 
-def bench(corpus, cases, top, budget):
+def freeze_qrels(corpus, cases):
+    """Bind explicit labels to a dataset; retain the resulting digest in the run receipt."""
+    return {"format":QRELS_FORMAT, "dataset":corpus.version, "cases":cases,
+            "cases_sha256":digest(json.dumps(cases,ensure_ascii=False,sort_keys=True,
+                                             separators=(",",":")).encode())}
+
+
+def bench(corpus, qrels, top, budget):
+    insist(isinstance(qrels,dict) and qrels.get("format")==QRELS_FORMAT,
+           "expected a bound aica-qrels/1 suite, not a legacy list")
+    cases=qrels.get("cases")
     insist(isinstance(cases,list) and cases, "invalid benchmark cases")
-    names = set()
+    bound=freeze_qrels(corpus,cases)
+    insist(qrels.get("dataset")==corpus.version,"qrels corpus fingerprint mismatch")
+    insist(qrels.get("cases_sha256")==bound["cases_sha256"],"qrels case fingerprint mismatch")
+    names=set()
     for c in cases:
         insist(isinstance(c,dict) and nonblank(c.get("id")) and c["id"] not in names and
                nonblank(c.get("query")) and strings(c.get("need")) and
+               type(c.get("answerable")) is bool and (not c["answerable"] or bool(c["need"])) and
                all(i in corpus.rows for i in c["need"]), "invalid benchmark case or gold ID")
         names.add(c["id"])
-    n = sum(bool(c["need"]) for c in cases)
-    n0 = len(cases) - n
-    metrics = {}
+    n=sum(c["answerable"] for c in cases)
+    n_boundary=sum(not c["answerable"] and bool(c["need"]) for c in cases)
+    n_no_support=sum(not c["answerable"] and not c["need"] for c in cases)
+    metrics={}
     for method in METHODS:
-        hit = complete = returned = matched = known_returns = no_hit = total_bytes = 0
+        hit=complete=no_hit=total_bytes=matched=known_returns=0
+        missing_answers=missing_boundaries=complete_boundaries=0
         for c in cases:
-            need = set(c["need"])
-            result = corpus.search(c["query"],method,top,budget)
-            actual = {p["id"] for p in result["packets"]}
-            total_bytes += result["packet_bytes"]
-            returned += len(actual)
+            need=set(c["need"])
+            result=corpus.search(c["query"],method,top,budget)
+            actual={p["id"] for p in result["packets"]}
+            total_bytes+=result["packet_bytes"]
             if not need:
-                no_hit += not actual
+                no_hit+=not actual
                 continue
-            known_returns += len(actual)
-            matched += len(need & actual)
-            hit += bool(actual & need)
-            complete += bool(need <= actual)
-        metrics[method] = dict(any_needed=[hit,n], all_needed=[complete,n],
-            critical_omissions=sum(len(c["need"]) for c in cases)-matched,
-            precision_on_labeled=[matched,known_returns], empty_on_no_support=[no_hit,n0],
-            mean_packet_bytes=round(total_bytes/len(cases),1))
-    return {"dataset":corpus.version, "label":"visible synthetic calibration; not held-out AI performance",
+            known_returns+=len(actual)
+            matched+=len(need & actual)
+            if c["answerable"]:
+                hit+=bool(actual & need)
+                complete+=bool(need <= actual)
+                missing_answers+=len(need-actual)
+            else:
+                complete_boundaries+=bool(need <= actual)
+                missing_boundaries+=len(need-actual)
+        metrics[method]=dict(any_needed=[hit,n],all_needed=[complete,n],
+              critical_omissions=missing_answers,complete_unknown_boundary=[complete_boundaries,n_boundary],
+              missing_unknown_boundary_items=missing_boundaries,
+              precision_on_labeled=[matched,known_returns],empty_on_no_support=[no_hit,n_no_support],
+              mean_packet_bytes=round(total_bytes/len(cases),1))
+    return {"dataset":corpus.version,"qrels_format":QRELS_FORMAT,
+            "qrels_sha256":bound["cases_sha256"],
+            "label":"retrieved record IDs, not generated-answer accuracy",
             "top":top,"byte_budget":budget,"cases":len(cases),"methods":metrics}
 
 
@@ -272,7 +306,7 @@ def main(argv=None):
     q.add_argument("--top",type=int,default=3)
     q.add_argument("--bytes",type=int,default=3600)
     b = subs.add_parser("bench")
-    b.add_argument("--cases",type=Path,default=HERE/"eval"/"public-cases.json")
+    b.add_argument("--cases",type=Path,default=HERE/"eval"/"public-cases-v2.json")
     b.add_argument("--top",type=int,default=3)
     b.add_argument("--bytes",type=int,default=3600)
     a = p.parse_args(argv)

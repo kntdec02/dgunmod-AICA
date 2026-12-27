@@ -1,5 +1,7 @@
 # Initial model-free results
 
+**Historical report, pinned to `1f7eb6d`.** Commands below refer to the original revision; the [second-wave boundary corrections](RETRIEVAL_BOUNDARIES.md) preserve the original qrels and report, replay the original label cohort on the new code, and correct the classification of the unknown-boundary case.
+
 Everything in this repository's calibration suite uses fictional inputs. No user session logs, game data, target path inventories, private embeddings or keys are included. These are reproducible design probes, not claims about an AI model's task success.
 
 ## Retrieval at equal packet budget
