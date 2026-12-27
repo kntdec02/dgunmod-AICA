@@ -1,0 +1,310 @@
+[
+  {
+    "id": "EV-01",
+    "topic": "Timestamps",
+    "title": "Epoch millisecond import",
+    "kind": "observation",
+    "status": "supported",
+    "statement": "Importer v2 interpreted 1000 epoch milliseconds as exactly one second after the epoch.",
+    "scope": "Run clock-1, v2 numeric headers.",
+    "limit": "No ISO timestamp was exercised.",
+    "terms": [
+      "time",
+      "clock",
+      "one second",
+      "numeric date"
+    ],
+    "relations": {
+      "requires": [
+        "EV-02"
+      ]
+    },
+    "evidence": {
+      "family": "clock-1",
+      "path": "sources/trials.md",
+      "first": 5,
+      "last": 5,
+      "span_sha256": "e946b0a221a6ff174937f5ba5b2303e12ff4c7e6a428d6d93c16726de75e1927"
+    }
+  },
+  {
+    "id": "EV-02",
+    "topic": "Timestamps",
+    "title": "Timestamp unit declaration",
+    "kind": "decision",
+    "status": "supported",
+    "statement": "The header must explicitly declare numeric time units.",
+    "scope": "Importer v2 with numeric timestamp columns.",
+    "limit": "This is an input contract, not evidence for every parser.",
+    "terms": [
+      "units",
+      "header",
+      "epoch",
+      "clock"
+    ],
+    "relations": {},
+    "evidence": {
+      "family": "spec-2",
+      "path": "sources/contract.md",
+      "first": 5,
+      "last": 5,
+      "span_sha256": "1a8602dd9bd93d28d1293a9f7d461a866c7700519d41d58a3aa5b8ac2bb9d5a3"
+    }
+  },
+  {
+    "id": "EV-03",
+    "topic": "Maintenance",
+    "title": "Unfinished checkpoint",
+    "kind": "handoff",
+    "status": "open",
+    "statement": "The calibration run stopped after row 4, before restart verification.",
+    "scope": "Resume note handoff-1 in the sample lab.",
+    "limit": "Rows after the checkpoint and restart behavior remain unmeasured.",
+    "terms": [
+      "handover",
+      "interrupted",
+      "unfinished",
+      "resume"
+    ],
+    "relations": {},
+    "evidence": {
+      "family": "handoff-1",
+      "path": "sources/handoff.md",
+      "first": 5,
+      "last": 5,
+      "span_sha256": "9ce0eaf84e3e6e9639e591b9079f96fadd1ea5f8ace3e878c8f3acd32a61ce9e"
+    }
+  },
+  {
+    "id": "EV-04",
+    "topic": "Durability",
+    "title": "Obsolete flush assumption",
+    "kind": "hypothesis",
+    "status": "refuted",
+    "statement": "A published note claimed saving a batch guaranteed durability immediately.",
+    "scope": "Applies only to the historical draft note.",
+    "limit": "The later interruption experiment disproved this for version 2.",
+    "terms": [
+      "saved",
+      "power loss",
+      "durability"
+    ],
+    "relations": {},
+    "evidence": {
+      "family": "draft-1",
+      "path": "sources/history.md",
+      "first": 5,
+      "last": 5,
+      "span_sha256": "acf5c1a7ec003b751a48a893ae8afd1e346e5fdc906582e0f4fe0d4a7f352be2"
+    }
+  },
+  {
+    "id": "EV-05",
+    "topic": "Durability",
+    "title": "Acknowledged save can be volatile",
+    "kind": "experiment",
+    "status": "supported",
+    "statement": "One interruption after acknowledgement lost one of four buffered rows; repeat the same trial only for new evidence.",
+    "scope": "Synthetic interruption run disk-7; version 2; one filesystem.",
+    "limit": "One execution is not a failure-rate estimate or a guarantee for another filesystem.",
+    "terms": [
+      "flush",
+      "restart",
+      "write",
+      "saved",
+      "power loss",
+      "durability"
+    ],
+    "relations": {
+      "supersedes": [
+        "EV-04"
+      ]
+    },
+    "evidence": {
+      "family": "disk-7",
+      "path": "sources/trials.md",
+      "first": 7,
+      "last": 7,
+      "span_sha256": "81ea9fdd9dbd72c8c58eba76f15df8ed95bd15c7af15a44e758674553c963d0e"
+    }
+  },
+  {
+    "id": "EV-06",
+    "topic": "Display",
+    "title": "Display width report A",
+    "kind": "observation",
+    "status": "contested",
+    "statement": "Two summaries disagree about whether an 80-column preview wraps the final label.",
+    "scope": "Version 2; same terminal layout and width.",
+    "limit": "Neither report resolves the discrepancy.",
+    "terms": [
+      "wrap",
+      "preview",
+      "cropped",
+      "terminal"
+    ],
+    "relations": {
+      "conflicts": [
+        "EV-07"
+      ]
+    },
+    "evidence": {
+      "family": "view-a",
+      "path": "sources/display-a.md",
+      "first": 5,
+      "last": 5,
+      "span_sha256": "3ba1e571456fb1e3c4a540fe2d89b8dc956a9e0b977d5ca6ba7d47084884a91a"
+    }
+  },
+  {
+    "id": "EV-07",
+    "topic": "Display",
+    "title": "Display width report B",
+    "kind": "observation",
+    "status": "contested",
+    "statement": "The second observer described the 80-column preview as truncated rather than wrapped.",
+    "scope": "Version 2; same terminal layout and width.",
+    "limit": "Not yet reconciled with the first observer.",
+    "terms": [
+      "wrap",
+      "preview",
+      "cropped",
+      "terminal"
+    ],
+    "relations": {
+      "conflicts": [
+        "EV-06"
+      ]
+    },
+    "evidence": {
+      "family": "view-b",
+      "path": "sources/display-b.md",
+      "first": 5,
+      "last": 5,
+      "span_sha256": "051bad8badda71ece5d2f367e544ba735f8e05add317254971cffd3e98075b67"
+    }
+  },
+  {
+    "id": "EV-08",
+    "topic": "Formats",
+    "title": "Reversed field order failed",
+    "kind": "experiment",
+    "status": "supported",
+    "statement": "The attempt to reverse two date fields failed on both eligible inputs.",
+    "scope": "Trial fmt-9 on two version 2 examples.",
+    "limit": "Does not cover optional fields or version 3.",
+    "terms": [
+      "swapped",
+      "failed attempt",
+      "repeat",
+      "column order"
+    ],
+    "relations": {},
+    "evidence": {
+      "family": "fmt-9",
+      "path": "sources/trials.md",
+      "first": 9,
+      "last": 9,
+      "span_sha256": "d61787e8add6233bba647f3af442a3d72a990f8e7f4b3f426516b75d991d3455"
+    }
+  },
+  {
+    "id": "EV-09",
+    "topic": "Formats",
+    "title": "Regional punctuation unknown",
+    "kind": "question",
+    "status": "open",
+    "statement": "There is no observation of decimal comma handling in this experiment.",
+    "scope": "Only date-field order was tested in fmt-9.",
+    "limit": "Not observed does not mean rejected.",
+    "terms": [
+      "comma",
+      "locale",
+      "decimal",
+      "number format"
+    ],
+    "relations": {},
+    "evidence": {
+      "family": "fmt-9",
+      "path": "sources/trials.md",
+      "first": 11,
+      "last": 11,
+      "span_sha256": "1298d0ec96fa42ccf6ececcc625a0c1b9d55ef7d1332801b40b6ca8c645dcc20"
+    }
+  },
+  {
+    "id": "EV-10",
+    "topic": "Maintenance",
+    "title": "Changed evidence workflow",
+    "kind": "procedure",
+    "status": "supported",
+    "statement": "Record a new observation and reference the older finding instead of silently replacing it.",
+    "scope": "Example project's evidence-review procedure v1.",
+    "limit": "This procedure does not authorize writes outside the target.",
+    "terms": [
+      "where to file",
+      "new evidence",
+      "correct result",
+      "history",
+      "reopen"
+    ],
+    "relations": {},
+    "evidence": {
+      "family": "method-1",
+      "path": "sources/contract.md",
+      "first": 7,
+      "last": 7,
+      "span_sha256": "9ace24991e4efa5e9c9f0586a37111049d649b2a5700ffae41a72a772fa96367"
+    }
+  },
+  {
+    "id": "EV-11",
+    "topic": "Settings",
+    "title": "Dark preview theme",
+    "kind": "decision",
+    "status": "supported",
+    "statement": "Dark preview is a user preference and does not change the stored data.",
+    "scope": "Fictional settings specification v1.",
+    "limit": "Not a requirement for other display systems.",
+    "terms": [
+      "appearance",
+      "night",
+      "colors"
+    ],
+    "relations": {},
+    "evidence": {
+      "family": "spec-1",
+      "path": "sources/contract.md",
+      "first": 9,
+      "last": 9,
+      "span_sha256": "72026fdc1c04a31ef59724fc0e6f91b767af4a8625e0fd49e848878c4977ad61"
+    }
+  },
+  {
+    "id": "EV-12",
+    "topic": "Maintenance",
+    "title": "Journal mirror of disk-7",
+    "kind": "observation",
+    "status": "supported",
+    "statement": "The journal repeats the result of interruption trial disk-7.",
+    "scope": "Secondary restatement of the same source family.",
+    "limit": "Not an independent run or a second failure.",
+    "terms": [
+      "durability",
+      "journal",
+      "repeat"
+    ],
+    "relations": {
+      "related": [
+        "EV-05"
+      ]
+    },
+    "evidence": {
+      "family": "disk-7",
+      "path": "sources/history.md",
+      "first": 7,
+      "last": 7,
+      "span_sha256": "3027495cbb7201de6ee9502edb2b6699769076286a06751584a2acfe3b8b9817"
+    }
+  }
+]

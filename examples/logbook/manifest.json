@@ -1,0 +1,12 @@
+{
+  "format": "aica-lab/0",
+  "records": "records.json",
+  "sources": {
+    "sources/trials.md": "8d858db5dfd240fae21a298c480aef7350eda796ab972b1e4f5d8a80bc2c2e2f",
+    "sources/contract.md": "91c252caa9012d1cd38f84973ed39922da0cf095364e7c139076e1a77a2bd1f2",
+    "sources/handoff.md": "afd25ca03267eb4d108967104b3acbf0da9f46f6269c435cec11b8e45f1e926e",
+    "sources/history.md": "712126317ef01e626eacc975064aea9f6aa7a8f933114fea3f87d1084c178e7c",
+    "sources/display-a.md": "1cbf3c57ae739f9411d6c840eca9b77626ffb434ac6107e52276f140f198ae08",
+    "sources/display-b.md": "59c68bab33bdf3aa08f49e866d2f59bc3c8f9e43e2cec9335657f5a7899975df"
+  }
+}

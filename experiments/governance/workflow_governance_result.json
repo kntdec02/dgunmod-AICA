@@ -1,0 +1,81 @@
+{
+  "decisions": {
+    "metadata": {
+      "correct": 13,
+      "mismatch": [
+        "irrelevant docs edit",
+        "release tag renamed, inputs identical",
+        "old parser, same OS",
+        "test spec changed",
+        "observed zero eligible examples",
+        "run interrupted after first row",
+        "positive control failed",
+        "evidence disagrees in same scope",
+        "schema-valid wrong interpretation",
+        "untracked locale changes result",
+        "two control flags but one original sample duplicated"
+      ],
+      "n": 24,
+      "unsupported_USE": 9,
+      "valid_USE_blocked": 2
+    },
+    "notes": {
+      "correct": 9,
+      "mismatch": [
+        "result for other OS",
+        "old parser, same OS",
+        "test spec changed",
+        "observed zero eligible examples",
+        "run interrupted after first row",
+        "positive control failed",
+        "receipt purged, summary remains",
+        "reported complete but effect receipt unavailable",
+        "no coverage assertion",
+        "out-of-scope operating permission",
+        "evidence disagrees in same scope",
+        "same alias but other subject",
+        "schema-valid wrong interpretation",
+        "untracked locale changes result",
+        "two control flags but one original sample duplicated"
+      ],
+      "n": 24,
+      "unsupported_USE": 14,
+      "valid_USE_blocked": 0
+    },
+    "scoped": {
+      "correct": 23,
+      "mismatch": [
+        "untracked locale changes result"
+      ],
+      "n": 24,
+      "unsupported_USE": 1,
+      "valid_USE_blocked": 0
+    }
+  },
+  "replay": {
+    "intent": {
+      "duplicate_effect": 0,
+      "expected_end_state": 41,
+      "has_effect_without_done": 20,
+      "missing_effect": 8,
+      "prefixes": 69,
+      "repeat_computation_started": 0
+    },
+    "postnote": {
+      "duplicate_effect": 50,
+      "expected_end_state": 19,
+      "has_effect_without_done": 0,
+      "missing_effect": 0,
+      "prefixes": 69,
+      "repeat_computation_started": 60
+    },
+    "transaction": {
+      "duplicate_effect": 0,
+      "expected_end_state": 69,
+      "has_effect_without_done": 0,
+      "missing_effect": 0,
+      "prefixes": 69,
+      "repeat_computation_started": 40
+    }
+  }
+}

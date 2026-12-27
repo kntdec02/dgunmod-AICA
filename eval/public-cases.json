@@ -1,0 +1,85 @@
+[
+  {
+    "id": "T01",
+    "query": "EV-05",
+    "need": [
+      "EV-05"
+    ]
+  },
+  {
+    "id": "T02",
+    "query": "epoch millisecond import",
+    "need": [
+      "EV-01",
+      "EV-02"
+    ]
+  },
+  {
+    "id": "T03",
+    "query": "which two previews disagree about wrapping",
+    "need": [
+      "EV-06",
+      "EV-07"
+    ]
+  },
+  {
+    "id": "T04",
+    "query": "EV-04",
+    "need": [
+      "EV-04",
+      "EV-05"
+    ]
+  },
+  {
+    "id": "T05",
+    "query": "swapped column order",
+    "need": [
+      "EV-08"
+    ]
+  },
+  {
+    "id": "T06",
+    "query": "new evidence",
+    "need": [
+      "EV-10"
+    ]
+  },
+  {
+    "id": "T07",
+    "query": "interrupted calibration checkpoint",
+    "need": [
+      "EV-03"
+    ]
+  },
+  {
+    "id": "T08",
+    "query": "decimal comma",
+    "need": [
+      "EV-09"
+    ]
+  },
+  {
+    "id": "T09",
+    "query": "what happened to acknowledged writes during a power loss",
+    "need": [
+      "EV-05"
+    ]
+  },
+  {
+    "id": "T10",
+    "query": "unicorn piccolo",
+    "need": []
+  },
+  {
+    "id": "T11",
+    "query": "does magenta ink in the printed preview dry quickly",
+    "need": []
+  },
+  {
+    "id": "T12",
+    "query": "dark preview theme",
+    "need": [
+      "EV-11"
+    ]
+  }
+]

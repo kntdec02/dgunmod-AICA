@@ -1,0 +1,42 @@
+{
+  "guarded": {
+    "correct": 8,
+    "mismatches": {
+      "capture tool silently misreports actual locale": [
+        "USE",
+        "REVIEW"
+      ],
+      "new template is unregistered relevant runtime dependency": [
+        "USE",
+        "REVIEW"
+      ]
+    },
+    "n": 10
+  },
+  "scoped": {
+    "correct": 5,
+    "mismatches": {
+      "capture tool silently misreports actual locale": [
+        "USE",
+        "REVIEW"
+      ],
+      "new template is unregistered relevant runtime dependency": [
+        "USE",
+        "REVIEW"
+      ],
+      "undeclared locale with independently observed setting": [
+        "USE",
+        "REVIEW"
+      ],
+      "unobserved environment profile": [
+        "USE",
+        "REVIEW"
+      ],
+      "valid direct result and in-scope opposite report with unavailable raw result": [
+        "USE",
+        "REVIEW"
+      ]
+    },
+    "n": 10
+  }
+}

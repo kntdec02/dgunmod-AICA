@@ -1,0 +1,129 @@
+{
+  "dataset": "551e082d962c835105c31c9588d84178b094895c43f5821c3af99e467ba9830b",
+  "label": "visible synthetic calibration; not held-out AI performance",
+  "top": 3,
+  "byte_budget": 3600,
+  "cases": 12,
+  "methods": {
+    "exact": {
+      "any_needed": [
+        5,
+        10
+      ],
+      "all_needed": [
+        3,
+        10
+      ],
+      "critical_omissions": 8,
+      "precision_on_labeled": [
+        5,
+        6
+      ],
+      "empty_on_no_support": [
+        2,
+        2
+      ],
+      "mean_packet_bytes": 240.7
+    },
+    "bm25": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        7,
+        10
+      ],
+      "critical_omissions": 3,
+      "precision_on_labeled": [
+        10,
+        16
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 742.4
+    },
+    "fields": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        8,
+        10
+      ],
+      "critical_omissions": 2,
+      "precision_on_labeled": [
+        11,
+        18
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 820.6
+    },
+    "hybrid": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        8,
+        10
+      ],
+      "critical_omissions": 2,
+      "precision_on_labeled": [
+        11,
+        18
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 820.6
+    },
+    "graph": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        9,
+        10
+      ],
+      "critical_omissions": 1,
+      "precision_on_labeled": [
+        12,
+        20
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 899.0
+    },
+    "closure": {
+      "any_needed": [
+        10,
+        10
+      ],
+      "all_needed": [
+        10,
+        10
+      ],
+      "critical_omissions": 0,
+      "precision_on_labeled": [
+        13,
+        20
+      ],
+      "empty_on_no_support": [
+        1,
+        2
+      ],
+      "mean_packet_bytes": 905.0
+    }
+  }
+}

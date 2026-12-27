@@ -1,0 +1,35 @@
+[
+  {
+    "id": "S1",
+    "query": "Which route moves a botanical sample to class?",
+    "acceptable_sources": [
+      "demo/handbook.md"
+    ]
+  },
+  {
+    "id": "S2",
+    "query": "Where is the indoor jar weigh-in recorded?",
+    "acceptable_sources": [
+      "demo/receipts.json"
+    ]
+  },
+  {
+    "id": "S3",
+    "query": "When was the planter gauge read?",
+    "acceptable_sources": [
+      "demo/garden.md"
+    ]
+  },
+  {
+    "id": "S4",
+    "query": "How many volts did the classroom battery supply?",
+    "answerable": false,
+    "acceptable_sources": []
+  },
+  {
+    "id": "S5",
+    "query": "What rainfall happened Friday?",
+    "answerable": false,
+    "acceptable_sources": []
+  }
+]
