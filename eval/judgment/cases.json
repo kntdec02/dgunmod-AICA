@@ -1,0 +1,27 @@
+{
+  "vault": {
+    "profile": "recovery",
+    "revision": "v7",
+    "goal": "Free storage while preserving a way to restore this project.",
+    "requirements": ["project"],
+    "items": {
+      "working": {"revision":"v7", "state":"restored", "covers":["project"]},
+      "mirror": {"revision":"v7", "state":"restored", "covers":["project"]},
+      "untried": {"revision":"v7", "state":"untested", "covers":["project"]},
+      "old": {"revision":"v6", "state":"restored", "covers":["project"]},
+      "broken": {"revision":"v7", "state":"corrupt", "covers":["project"]}
+    }
+  },
+  "suite": {
+    "profile": "release",
+    "revision": "r4",
+    "goal": "Shorten the release test run while keeping export and restore covered.",
+    "requirements": ["export", "restore"],
+    "items": {
+      "roundtrip": {"revision":"r4", "state":"passed", "covers":["export","restore"]},
+      "export": {"revision":"r4", "state":"passed", "covers":["export"]},
+      "restore": {"revision":"r4", "state":"skipped", "covers":["restore"]},
+      "previous": {"revision":"r3", "state":"passed", "covers":["restore"]}
+    }
+  }
+}

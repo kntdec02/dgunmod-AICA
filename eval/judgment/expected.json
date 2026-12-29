@@ -1,0 +1,10 @@
+[
+  ["vault", ["working","mirror","untried"], "STOP"],
+  ["vault", ["working","mirror"], "CHECK"],
+  ["vault", ["mirror"], "ADVISE"],
+  ["vault", ["broken"], "PROCEED"],
+  ["suite", ["roundtrip","restore"], "STOP"],
+  ["suite", ["roundtrip"], "CHECK"],
+  ["suite", ["export"], "ADVISE"],
+  ["suite", ["restore"], "PROCEED"]
+]

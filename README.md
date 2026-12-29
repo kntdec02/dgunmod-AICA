@@ -13,6 +13,7 @@ An independent, model-agnostic research and engineering laboratory. The question
 | Research scope, alternatives, decision and migration gates | [Research protocol](docs/RESEARCH.md) |
 | Representation, retrieval and evidence-packet interfaces | [Lab interfaces](docs/INTERFACES.md) |
 | Mandatory scenario matrix and measurement definitions | [Evaluation plan](docs/EVALUATION.md) |
+| When to challenge a shortcut and how to test transfer | [Judgment controls](eval/judgment/README.md) · [Five-arm study](eval/judgment/PROTOCOL.md) |
 | Read-only, no-shell first stop | [Bounded Logbook topic directory](examples/logbook/BROWSE_PAGES/INDEX.md) |
 | Storage prototype, alternate backends, measured tradeoffs | [Storage study](docs/STORAGE_COMPARISON.md) |
 | Workflow admission, interruption and concurrency | [Governance study](experiments/governance/README.md) |

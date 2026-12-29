@@ -53,6 +53,10 @@ def main():
             out,err=run("-m","unittest","discover","-s",path,"-v")
             print(path+":",next((line for line in err.splitlines() if line.startswith("Ran ")), "completed"),
                   err.splitlines()[-1])
+        judgments = json.loads(run("eval/judgment/replay.py")[0])
+        print("Judgment controls (exact, total):",
+              {policy: {k: row["correct"] for k, row in groups.items()}
+               for policy, groups in judgments.items()})
         for base in ("workflow_governance","workflow_challenge"):
             p=ROOT/"experiments"/"governance"
             out,_=run(str(p/(base+".py")))

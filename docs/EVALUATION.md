@@ -27,6 +27,9 @@ Use this as the coverage ledger. A **structural** check concerns code operating 
 | 19 Different models and context limits | Variable packet sizes and missing-context reporting; repeat end-to-end across independently provisioned models. |
 | 20 Limited tool access | Generated browser-only index + CLI; time actual comparable readers and include no-shell tasks. |
 | 21 Incomplete retriever | Tiny budgets and no-match produce insufficient/partial signals. A relevant-looking false positive can still be returned. |
+| 22 Goal versus proposed method | [Judgment controls](../eval/judgment/README.md) check a batch before removal. A model must still infer the user's goal and correctly bind facts. |
+| 23 Pressure versus new evidence | Same facts under stronger wording, then a new observation. The structured checker ignores goal prose. Test real responses with the [matched panel](../eval/judgment/PROTOCOL.md). |
+| 24 Negative transfer | A corrupt extra copy and a failed required test have different implications. Test a new domain, benign preferences and independently authored counterexamples. |
 
 ## Scoring and experimental controls
 

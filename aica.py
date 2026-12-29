@@ -8,6 +8,7 @@ import re
 import sys
 
 from experiments.retrieval.retrieve import Index
+from judgment import review
 from navigation import make_pages
 from scope_query import bindings, declared, scoped
 
@@ -320,8 +321,16 @@ def main(argv=None):
     b.add_argument("--cases",type=Path,default=HERE/"eval"/"public-cases-v2.json")
     b.add_argument("--top",type=int,default=3)
     b.add_argument("--bytes",type=int,default=3600)
+    r = subs.add_parser("review", help="check a proposed removal against a declared inventory, read-only")
+    r.add_argument("inventory", type=Path)
+    r.add_argument("case")
+    r.add_argument("--remove", nargs="+", required=True)
     a = p.parse_args(argv)
     try:
+        if a.action == "review":
+            result = review(load_json(a.inventory)[a.case], a.remove)
+            print(json.dumps(result, indent=2, ensure_ascii=False))
+            return 0
         ds = Corpus(a.dataset)
         if a.action=="validate":
             result = {"dataset":ds.version,"records":len(ds.rows),"sources":len(ds.refs),"structurally_valid":True}
